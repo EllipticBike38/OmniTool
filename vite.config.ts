@@ -4,6 +4,7 @@ import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
+  base: process.env.OMNITOOL_PAGES === 'true' ? '/OmniTool/' : '/',
   plugins: [
     react(),
     tailwindcss(),
@@ -14,7 +15,7 @@ export default defineConfig({
         short_name: 'OmniTool',
         theme_color: '#121416',
         background_color: '#121416',
-        icons: [{ src: '/omni.svg', sizes: 'any', type: 'image/svg+xml' }],
+        icons: [{ src: 'omni.svg', sizes: 'any', type: 'image/svg+xml' }],
       },
       workbox: { globPatterns: ['**/*.{js,css,html,svg,txt}'] },
     }),

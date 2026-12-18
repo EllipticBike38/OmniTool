@@ -1,11 +1,13 @@
 import { createRoot } from 'react-dom/client'
-import { BrowserRouter } from 'react-router-dom'
+import { BrowserRouter, HashRouter } from 'react-router-dom'
 import './index.css'
 import './i18n'
 import App from './App.tsx'
 
+// GitHub Pages has no SPA rewrite rule for direct visits to tool URLs.
+const Router = import.meta.env.BASE_URL === '/' ? BrowserRouter : HashRouter
 createRoot(document.getElementById('root')!).render(
-  <BrowserRouter>
+  <Router>
     <App />
-  </BrowserRouter>,
+  </Router>,
 )

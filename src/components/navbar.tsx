@@ -9,7 +9,7 @@ export default function Navbar() {
   return (
     <nav className="flex w-full items-center gap-3 border-b border-current/20 py-5">
       <Link to="/" className="mr-auto flex items-center gap-2 text-xl font-black tracking-tight">
-        <img width="34" height="34" src="/omni.svg" alt="" />
+        <img width="34" height="34" src={import.meta.env.BASE_URL + 'omni.svg'} alt="" />
         OmniTool
       </Link>
       <button
