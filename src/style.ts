@@ -1,10 +1,10 @@
 const theme = {
   colors: {
-    background: '#121a13',
-    text: '#f0fdf4',
-    primary: '#22c55e',
-    secondary: '#86efac',
-    details: '#bef264',
+    background: 'var(--paper)',
+    text: 'var(--ink)',
+    primary: 'var(--ink)',
+    secondary: 'var(--ink)',
+    details: 'var(--ink)',
   },
   'colors-tw': {
     background: 'bg-slate-950',

@@ -1,32 +1,61 @@
-# React + TypeScript + Vite
+# OmniTool
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+OmniTool raccoglie **41 strumenti** per sviluppo, sicurezza, grafica, testo e calcolo. L’app elabora testi, file e immagini nel browser e funziona senza account o backend. L’interfaccia è disponibile in italiano e inglese, con tema scuro predefinito e tema chiaro opzionale.
 
-Currently, two official plugins are available:
+## Avvio locale
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Per lo sviluppo puoi usare Node.js 24 e npm. Dalla radice del progetto esegui
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+npm ci
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Apri l’indirizzo indicato da Vite nel terminale. Premi **Ctrl+K** o **⌘K** per cercare uno strumento da qualsiasi pagina e **Invio** per aprire il primo risultato. La stella aggiunge uno strumento ai preferiti.
+
+## Catalogo
+
+| Categoria | Strumenti |
+| --- | --- |
+| Sviluppo (11) | JSON, regex, UUID, timestamp Unix e ISO 8601, URL, confronto di testi e file, cron, conversione JSON/YAML/XML/CSV, SQL, anteprima Markdown, Base64 e altre codifiche |
+| Sicurezza (6) | JWT, password e passphrase, hash, checksum di file, AES-GCM, lettura di certificati X.509 |
+| Grafica (9) | Conversione colori, palette, contrasto WCAG, conversione immagini, compressione e ridimensionamento, favicon, generazione e lettura di QR, codici a barre |
+| Testo (6) | Conteggio parole e caratteri, conversione tra convenzioni di scrittura, Lorem Ipsum, ordinamento e deduplicazione delle righe, escape e unescape, slug |
+| Calcolo (9) | Unità di misura, basi numeriche, calcolatrice scientifica, percentuali e IVA, differenza tra date, fusi orari, subnet IPv4/CIDR, proporzioni e DPI, numeri casuali |
+
+Ogni strumento ha un indirizzo dedicato. Ad esempio, `/qr` genera un QR e `/reader` lo legge da un’immagine o dalla fotocamera. Per usare la fotocamera occorre concedere il permesso al browser.
+
+## Dati e modalità offline
+
+OmniTool salva in `localStorage` la lingua, i preferiti e gli identificativi degli ultimi quattro strumenti aperti. I contenuti inseriti e i file elaborati restano nel browser.
+
+Nella pagina `/jwt` puoi leggere header e payload senza fornire una chiave. La verifica della firma è un’operazione separata. Gli avvisi di scadenza e di validità temporale compaiono anche per token non verificati. Usa chiavi di prova.
+
+La build di produzione include una PWA. Dopo il primo caricamento online e il completamento della cache, puoi riaprire gli strumenti offline. Per provarla in locale esegui `npm run build` seguito da `npm run preview`.
+
+## Comandi
+
+| Comando | Funzione |
+| --- | --- |
+| `npm run dev` | Avvia Vite in sviluppo. |
+| `npm run lint` | Analizza il codice con Oxlint. |
+| `npm run build` | Controlla i tipi con TypeScript e genera la versione di produzione in `dist/`. |
+| `npm run preview` | Serve localmente l’ultima build. |
+| `npm test` | Rigenera la build ed esegue i test in Chrome tramite Playwright. |
+
+I [test nel browser](smoke.mjs) richiedono Google Chrome installato e la porta locale `4188` libera. Controllano tutte le pagine a larghezza mobile, alcuni risultati di riferimento, la ricerca, i preferiti, i link alle licenze e l’apertura offline. La scansione QR usa un flusso video simulato.
+
+Per pubblicare l’app, servi il contenuto di `dist/` alla radice di un sito HTTPS. Configura il server per restituire `index.html` quando un percorso dell’app, come `/json`, viene aperto direttamente.
+
+## Struttura del progetto
+
+- [Catalogo](src/catalog.ts) e [App](src/App.tsx) definiscono categorie, nomi, ricerca e percorsi.
+- [Workshop](src/Workshop.tsx) costruisce i moduli a partire dai [campi](src/fields.ts). Il componente [Box](src/components/box.tsx) raggruppa contenuti, opzioni e risultati.
+- [Compute](src/compute.ts) esegue le elaborazioni in un Web Worker. Le funzioni per [crittografia](src/secure.ts), [colori](src/colors.ts) e [immagini](src/media.ts) hanno moduli dedicati.
+- La cartella [src/pages/](src/pages/) contiene i componenti per QR, JWT, unità di misura e codifiche.
+
+## Licenze di terze parti
+
+Il footer rimanda alla [licenza MIT di Uiverse e ai crediti degli autori](public/uiverse.txt) e agli [avvisi delle dipendenze](public/third-party.txt).
+
+Prima di ogni avvio in sviluppo e di ogni build, [notices.mjs](notices.mjs) rigenera gli avvisi dai pacchetti installati e dai testi integrativi in [licenses/](licenses/). Per aggiornare solo gli avvisi esegui `node notices.mjs`.

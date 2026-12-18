@@ -1,5 +1,22 @@
 @import "tailwindcss";
 
+@layer components {
+  .tool {
+    @apply grid w-full max-w-4xl gap-5 py-8;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tool h1 { @apply text-center text-3xl font-bold; }
+  .tool label { @apply flex min-w-0 flex-col gap-2 font-semibold; }
+  .tool :is(input, select, textarea, output) {
+    @apply w-full rounded-lg border border-green-300/60 bg-black/20 px-3 py-2 font-normal focus:outline-lime-300;
+    color-scheme: dark;
+  }
+  .tool option { background: #121a13; }
+  .tool textarea { @apply font-mono text-sm; }
+  .tool button { @apply cursor-pointer rounded-lg bg-green-400 px-4 py-2 font-semibold text-green-950 hover:bg-lime-300 disabled:opacity-50; }
+  .tool [role=alert] { @apply text-orange-300; }
+}
+
 :root {
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
   font-synthesis: none;

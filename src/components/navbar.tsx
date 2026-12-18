@@ -1,37 +1,35 @@
+﻿import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import i18n from '../i18n'
-import style from '../style.ts'
+import { Sun, Moon } from 'lucide-react'
 
 export default function Navbar() {
-  const { t } = useTranslation()
-  const activeLanguage = i18n.resolvedLanguage?.startsWith('en') ? 'en' : 'it'
-
+  const { i18n, t } = useTranslation()
+  const [light, setLight] = useState(false)
   return (
-    <nav
-      className="flex w-full max-w-6xl items-center justify-between gap-4 border-b px-6 py-4"
-      style={{
-        borderColor: style.colors.secondary,
-        color: style.colors.text,
-      }}
-    >
-      <div className="text-lg font-semibold">QRGen</div>
-      <label className="flex items-center gap-2 text-sm" htmlFor="language-select">
-        <span>{t('language.label')}</span>
-        <select
-          className="rounded border px-2 py-1"
-          id="language-select"
-          onChange={(event) => void i18n.changeLanguage(event.target.value)}
-          style={{
-            backgroundColor: style.colors.background,
-            borderColor: style.colors.secondary,
-            color: style.colors.text,
-          }}
-          value={activeLanguage}
-        >
-          <option value="it">{t('language.italian')}</option>
-          <option value="en">{t('language.english')}</option>
-        </select>
-      </label>
+    <nav className="flex w-full items-center gap-3 border-b border-current/20 py-5">
+      <Link to="/" className="mr-auto flex items-center gap-2 text-xl font-black tracking-tight">
+        <img width="34" height="34" src="/omni.svg" alt="" />
+        OmniTool
+      </Link>
+      <button
+        aria-label={light ? 'Dark' : 'Light'}
+        onClick={() => {
+          document.documentElement.classList.toggle('light', !light)
+          setLight(!light)
+        }}
+      >
+        {light ? <Moon size={20} /> : <Sun size={20} />}
+      </button>
+      <select
+        aria-label={t('language.label')}
+        className="rounded-lg border border-current/30 p-1"
+        value={i18n.resolvedLanguage?.startsWith('en') ? 'en' : 'it'}
+        onChange={(e) => void i18n.changeLanguage(e.target.value)}
+      >
+        <option value="it">IT</option>
+        <option value="en">EN</option>
+      </select>
     </nav>
   )
 }

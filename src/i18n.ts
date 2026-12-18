@@ -5,6 +5,23 @@ import { initReactI18next } from 'react-i18next'
 const resources = {
   it: {
     translation: {
+      tools: {
+        options:'Opzioni',preview:'Anteprima',copy:'Copia',copied:'Copiato!',copyError:'Copia non riuscita',
+        units: 'Misure', converter: 'Convertitore di misure', category: 'Categoria',
+        length: 'Lunghezza', area: 'Area', mass: 'Massa', volume: 'Volume', speed: 'Velocità',
+        time: 'Tempo', data: 'Dati', temperature: 'Temperatura', pressure: 'Pressione',
+        from: 'Da', to: 'A', value: 'Valore', result: 'Risultato', swap: 'Inverti',
+        invalid: 'Valore non valido o fuori intervallo.',
+        bases: 'Testo e codifiche', text: 'Testo UTF-8',
+        encodingError: 'Controlla il formato di origine e che i dati siano validi per la destinazione.',
+        local: 'Elaborazione locale. Usa solo chiavi di prova.',
+        read: 'Decodifica e verifica', create: 'Crea e firma', secret: 'Segreto UTF-8',
+        verify: 'Verifica firma', sign: 'Firma JWT', valid: 'Firma valida', unchecked: 'Firma non verificata',
+        badToken: 'JWT non valido.', failed: 'Verifica fallita. Controlla chiave, algoritmo e firma.',
+        badInput: 'Usa un oggetto JSON e una chiave valida per l’algoritmo scelto.',
+        expired: 'Token scaduto', early: 'Token non ancora attivo',
+        unsupported: 'Algoritmo non supportato per la verifica.',
+      },
       app: {
         notFound: 'Pagina non trovata',
         home: 'Torna alla home',
@@ -15,7 +32,7 @@ const resources = {
         english: 'Inglese',
       },
       qr: {
-        title: 'QRGen',
+        title: 'QR Generator',
         intro: 'Genera QR code personalizzati e scaricali nel formato che preferisci.',
         contentLabel: 'Testo, URL o dati',
         contentPlaceholder: 'Inserisci il testo o l’URL da codificare',
@@ -85,6 +102,23 @@ const resources = {
   },
   en: {
     translation: {
+      tools: {
+        options:'Options',preview:'Preview',copy:'Copy',copied:'Copied!',copyError:'Copy failed',
+        units: 'Units', converter: 'Unit converter', category: 'Category',
+        length: 'Length', area: 'Area', mass: 'Mass', volume: 'Volume', speed: 'Speed',
+        time: 'Time', data: 'Data', temperature: 'Temperature', pressure: 'Pressure',
+        from: 'From', to: 'To', value: 'Value', result: 'Result', swap: 'Swap',
+        invalid: 'Invalid or out-of-range value.',
+        bases: 'Text and encodings', text: 'UTF-8 text',
+        encodingError: 'Check the source format and whether the data is valid for the destination.',
+        local: 'Processed locally. Use test keys only.',
+        read: 'Decode and verify', create: 'Create and sign', secret: 'UTF-8 secret',
+        verify: 'Verify signature', sign: 'Sign JWT', valid: 'Valid signature', unchecked: 'Signature unverified',
+        badToken: 'Invalid JWT.', failed: 'Verification failed. Check key, algorithm and signature.',
+        badInput: 'Use a JSON object and a valid key for the selected algorithm.',
+        expired: 'Token expired', early: 'Token not yet active',
+        unsupported: 'Unsupported verification algorithm.',
+      },
       app: {
         notFound: 'Page not found',
         home: 'Back to home',
@@ -95,7 +129,7 @@ const resources = {
         english: 'English',
       },
       qr: {
-        title: 'QRGen',
+        title: 'QR Generator',
         intro: 'Create custom QR codes and download them in your preferred format.',
         contentLabel: 'Text, URL, or data',
         contentPlaceholder: 'Enter the text or URL to encode',

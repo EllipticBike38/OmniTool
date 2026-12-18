@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from 'react'
+﻿import { useRef, useState, type FormEvent } from 'react'
 import QRCode, {
   type QRCodeErrorCorrectionLevel,
   type QRCodeMaskPattern,
@@ -56,8 +56,8 @@ export default function QRPage() {
   const [margin, setMargin] = useState('4')
   const [sizeMode, setSizeMode] = useState<SizeMode>('width')
   const [size, setSize] = useState('256')
-  const [darkColor, setDarkColor] = useState(style.colors.background)
-  const [lightColor, setLightColor] = useState(style.colors.text)
+  const [darkColor, setDarkColor] = useState('#121a13')
+  const [lightColor, setLightColor] = useState('#f0fdf4')
   const [outputFormat, setOutputFormat] = useState<OutputFormat>('png')
   const [quality, setQuality] = useState('0.92')
   const [smallTerminal, setSmallTerminal] = useState(false)
@@ -242,18 +242,18 @@ export default function QRPage() {
 
   return (
     <div
-      className="flex min-h-screen w-full flex-col items-center justify-center gap-4 px-6 py-10"
+      className="qr-page flex w-full flex-col items-center justify-center gap-4 py-10"
       style={{
         backgroundColor: style.colors.background,
         color: style.colors.text,
       }}
     >
-      <h1 className="text-4xl font-bold">QRGen</h1>
+      <h1 className="text-4xl font-bold">QR Generator</h1>
       <p className="text-center">{t('qr.intro')}</p>
       
       <div className="grid w-full max-w-6xl grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <div className="flex flex-col gap-4">
-          <Box>
+          <Box kind="options" title={t('tools.options')}>
             <form className="flex w-full flex-col gap-5" onSubmit={handleSubmit}>
           <label className="flex flex-col gap-2" htmlFor="qr-content">
             <span style={labelStyle}>{t('qr.contentLabel')}</span>
@@ -272,7 +272,7 @@ export default function QRPage() {
             />
           </label>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <label className="flex flex-col gap-2" htmlFor="qr-encoding">
               <span style={labelStyle}>{t('qr.encoding')}</span>
               <select
@@ -464,8 +464,8 @@ export default function QRPage() {
             className="rounded px-4 py-2 font-semibold disabled:cursor-not-allowed disabled:opacity-60"
             disabled={isGenerating}
             style={{
-              backgroundColor: style.colors.primary,
-              color: style.colors.background,
+              backgroundColor: 'var(--accent)',
+              color: '#121416',
             }}
             type="submit"
           >
@@ -500,7 +500,7 @@ export default function QRPage() {
           />
 
           {generated ? (
-            <Box>
+            <Box kind="result" title={t('tools.preview')}>
               <div className="flex w-full flex-col items-center gap-4">
                 {generated.previewUrl && (
                   <img
@@ -536,7 +536,7 @@ export default function QRPage() {
               </div>
             </Box>
           ) : (
-            <Box>
+            <Box kind="result" title={t('tools.preview')}>
               <p className="text-center text-sm" style={labelStyle}>
                 {t('qr.previewHint')}
               </p>
