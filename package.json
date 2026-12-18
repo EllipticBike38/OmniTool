@@ -4,8 +4,6 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "predev": "node notices.mjs",
-    "prebuild": "node notices.mjs",
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",

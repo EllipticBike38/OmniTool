@@ -56,6 +56,6 @@ Per pubblicare l’app, servi il contenuto di `dist/` alla radice di un sito HTT
 
 ## Licenze di terze parti
 
-Il footer rimanda alla [licenza MIT di Uiverse e ai crediti degli autori](public/uiverse.txt) e agli [avvisi delle dipendenze](public/third-party.txt).
+Dal footer puoi aprire i [crediti di Uiverse e la licenza MIT](public/uiverse.txt) e la [pagina delle librerie dirette](public/licenses.html). Espandi una voce per leggere la licenza della versione distribuita. Gli [avvisi completi](public/third-party.txt) includono anche le dipendenze indirette presenti nella build.
 
-Prima di ogni avvio in sviluppo e di ogni build, [notices.mjs](notices.mjs) rigenera gli avvisi dai pacchetti installati e dai testi integrativi in [licenses/](licenses/). Per aggiornare solo gli avvisi esegui `node notices.mjs`.
+Durante `npm run build`, il [plugin degli avvisi](notices.ts) esamina i moduli inclusi da Vite nell’app e nel Web Worker, rileva il CSS di Tailwind e verifica i componenti del service worker Workbox. I testi provengono dai pacchetti installati e dalla cartella [licenses/](licenses/). In sviluppo viene mostrata l’ultima versione generata in `public/`.

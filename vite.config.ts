@@ -2,10 +2,15 @@
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
+import { noticePlugins } from './notices.ts'
+
+const notices = noticePlugins()
 
 export default defineConfig({
   base: process.env.OMNITOOL_PAGES === 'true' ? '/OmniTool/' : '/',
+  worker: { plugins: notices.worker },
   plugins: [
+    notices.app,
     react(),
     tailwindcss(),
     VitePWA({

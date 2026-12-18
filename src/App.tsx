@@ -223,7 +223,7 @@ export default function App() {
       </Suspense>
       <footer className="mt-12 flex gap-5 text-xs opacity-75">
         <a href={import.meta.env.BASE_URL + 'uiverse.txt'} className="hover:underline">Uiverse · MIT</a>
-        <a href={import.meta.env.BASE_URL + 'third-party.txt'} className="hover:underline">
+        <a href={import.meta.env.BASE_URL + 'licenses.html'} className="hover:underline">
           {l('Licenze delle librerie|Library licenses')}
         </a>
       </footer>

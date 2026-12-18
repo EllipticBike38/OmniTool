@@ -1,4 +1,4 @@
-﻿import { rootCertificates } from 'node:tls'
+import { rootCertificates } from 'node:tls'
 import { preview } from 'vite'
 import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
@@ -15,7 +15,7 @@ try {
   await page.waitForSelector('.tile')
   const ids = await page.locator('.tile a').evaluateAll((as) => as.map((a) => a.pathname.slice(1)))
   assert.equal(ids.length, 41)
-  for (const [path, marker] of [['uiverse.txt', '2023 Uiverse.io'], ['third-party.txt', 'react@']]) {
+  for (const [path, marker] of [['uiverse.txt', '2023 Uiverse.io'], ['licenses.html', '<b>react</b>']]) {
     const url = await page.locator('footer a[href="/'+path+'"]').getAttribute('href')
     const response = await page.request.get(new URL(url, page.url()).href)
     assert.ok((await response.text()).includes(marker))
@@ -132,6 +132,20 @@ try {
   await page.context().setOffline(true)
   await go('json')
   await page.locator('textarea[readonly]').waitFor()
+  await page.locator('footer a[href="/licenses.html"]').click()
+  await page.locator('summary').first().waitFor()
+  const direct = await page.locator('summary b').allTextContents()
+  assert.ok(direct.includes('mathjs') && direct.includes('react'))
+  assert.ok(!direct.includes('scheduler') && !direct.includes('typescript'))
+  await page.locator('summary').first().click()
+  await page.locator('details[open] pre').waitFor()
+  await page.locator('a[href="third-party.txt"]').click()
+  await page.waitForURL('**/third-party.txt')
+  const notices = await page.locator('body').innerText()
+  for (const name of ['scheduler', 'mathjs', 'workbox-core', 'tailwindcss']) {
+    assert.ok(notices.includes(name + '@'))
+  }
+  assert.doesNotMatch(notices, /^(typescript|oxlint|vite|playwright-core)@/m)
   console.log('offline OK')
   assert.deepEqual(errors, [])
 } finally {
